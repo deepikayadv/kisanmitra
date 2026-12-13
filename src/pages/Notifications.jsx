@@ -1,0 +1,7 @@
+import { useFarmer } from "../context/FarmerContext.jsx";
+export default function Notifications() {
+  const { currentFarmer, notifications, markNotificationRead, markAllNotificationsRead } = useFarmer();
+  const mine = notifications.filter((item) => item.farmerId === currentFarmer?.id);
+  const unread = mine.filter((item) => !item.read).length;
+  return <section className="page-width feature-page"><p className="eyebrow dark">FARMER UPDATES</p><div className="section-heading"><div><h1>Notifications</h1><p className="feature-description">Updates created when you save a scheme or add a crop plan or farm record.</p></div>{unread > 0 && <button className="secondary-button" onClick={markAllNotificationsRead}>Mark all as read</button>}</div><p className="small-note">{unread} unread notification(s)</p>{mine.length ? <div className="notification-list">{mine.map((item) => <article className={item.read ? "notification-item read" : "notification-item"} key={item.id}><div><span className="tag">{item.read ? "Read" : "New"}</span><h2>{item.title}</h2><p>{item.message}</p><small>{new Date(item.date).toLocaleString("en-IN")}</small></div>{!item.read && <button className="secondary-button" onClick={() => markNotificationRead(item.id)}>Mark read</button>}</article>)}</div> : <p className="empty-state">No notifications yet. Add a crop plan, farm record or save a scheme to see updates here.</p>}</section>;
+}
